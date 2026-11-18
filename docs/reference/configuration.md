@@ -51,7 +51,8 @@ Set by `scripts/init_hook.sh` (also in your shell when you source it):
 | `requirements.txt` | yes | packages of `.venv` |
 | `requirements-docs.txt`, `mkdocs.yml`, `docs/` | yes | this documentation |
 | `scripts/` | yes | init hook and helper scripts |
-| `aiida_configurations/` | yes | computers and codes (YAML) |
+| `aiida_configurations/` | yes | **templates** of computers and codes (YAML) |
+| `work/aiida_configurations/` | no | **your copy** of the templates, created once by the init hook: edit and register this one |
 | `.venv/` | no | Python virtual environment |
 | `aiida/` | no | `AIIDA_PATH`: `.aiida/config.json`, repositories, daemon files |
 | `work/` | no | your notebooks and scripts |

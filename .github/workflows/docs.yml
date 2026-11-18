@@ -1,12 +1,16 @@
 # Build the documentation on every change, and publish it to GitHub Pages
-# when the change lands on main.
+# when the change lands on main or develop. There is a single Pages site: the
+# most recent push to either branch is what is published.
 #
-# One-time setup in the repository: Settings -> Pages -> Source: "GitHub Actions".
+# One-time setup in the repository:
+#   - Settings -> Pages -> Source: "GitHub Actions".
+#   - Settings -> Environments -> github-pages -> Deployment branches: allow
+#     "develop" too (by default only the default branch may deploy).
 name: Docs
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
     paths:
       - "docs/**"
       - "mkdocs.yml"
@@ -46,7 +50,7 @@ jobs:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
     needs: build
     runs-on: ubuntu-latest
     permissions:

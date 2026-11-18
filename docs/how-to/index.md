@@ -18,7 +18,7 @@ Short recipes for common tasks. They assume the [installation](../installation.m
 
 -   **Set up computers and codes**
 
-    Register a computer and all its codes from YAML files.
+    Edit your copy of the YAML templates in `work/`, then register a computer and all its codes with one command, or by hand.
 
     [Computers and codes](computers-and-codes.md)
 

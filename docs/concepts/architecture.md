@@ -15,11 +15,12 @@ AiiDA and the services only talk through the network: AiiDA connects to `localho
 `devbox.json` declares `scripts/init_hook.sh` as the devbox `init_hook`, and you also `source` it yourself. It:
 
 1. creates `.venv`, `aiida/` and `work/` if they are missing;
-2. initialises the PostgreSQL data directory if it does not exist (only inside devbox, where `initdb` is available);
-3. activates `.venv`;
-4. enables `verdi` tab completion (interactive shells only);
-5. exports `AIIDA_PATH=<repository>/aiida`;
-6. prints a short banner with the available commands.
+2. copies the templates in `aiida_configurations/` to `work/aiida_configurations/`, only if that folder does not exist (your edits are never overwritten);
+3. initialises the PostgreSQL data directory if it does not exist (only inside devbox, where `initdb` is available);
+4. activates `.venv`;
+5. enables `verdi` tab completion (interactive bash or zsh shells only);
+6. exports `AIIDA_PATH=<repository>/aiida`;
+7. prints a short banner with the available commands.
 
 Because it is a devbox `init_hook`, devbox runs it before every `devbox` command, which is why the banner also appears with `devbox services ls` or `devbox run ...`. That is also what lets the `devbox run` scripts find `verdi`.
 
@@ -38,13 +39,14 @@ devbox_aiida/
 ├── devbox.lock
 ├── devbox.d/              # RabbitMQ plugin configuration (rabbitmq.conf)
 ├── scripts/               # init_hook.sh, install_requirements.sh, setup_aiida_resources.py
-├── aiida_configurations/  # computers and codes, one folder per computer
+├── aiida_configurations/  # templates of computers and codes, one folder per computer
 ├── requirements.txt       # Python packages of .venv
 ├── docs/, mkdocs.yml      # this documentation
 │
 ├── .venv/                 # Python virtual environment               (not versioned)
 ├── aiida/                 # AIIDA_PATH: config.json and repositories (not versioned)
 ├── work/                  # your notebooks and scripts               (not versioned)
+│   └── aiida_configurations/  # your copy of the templates: edit this one
 └── .devbox/               # Nix profile, services state and data     (not versioned)
 ```
 

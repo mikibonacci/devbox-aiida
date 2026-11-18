@@ -23,7 +23,7 @@ Run these from the root of the repository, in your normal shell.
     devbox run install-requirements
     ```
 
-    The first `devbox` command creates `.venv` with the Python of devbox, the `aiida/` and `work/` folders, and the PostgreSQL data directory (the init hook runs `initdb` once, if the directory does not exist yet). The script then runs `pip install -r requirements.txt` in it (`aiida-core`, `aiida-quantumespresso`, Jupyter).
+    The first `devbox` command creates `.venv` with the Python of devbox, the `aiida/` and `work/` folders, a copy of the computer and code templates in `work/aiida_configurations/` (see [Computers and codes](how-to/computers-and-codes.md)), and the PostgreSQL data directory (the init hook runs `initdb` once, if the directory does not exist yet). The script then runs `pip install -r requirements.txt` in it (`aiida-core`, `aiida-quantumespresso`, Jupyter).
 
 3. **Start PostgreSQL and RabbitMQ.**
 
@@ -38,7 +38,7 @@ Run these from the root of the repository, in your normal shell.
     source scripts/init_hook.sh
     ```
 
-    This activates `.venv`, sets `AIIDA_PATH` to the `aiida/` folder, and enables `verdi` tab completion in interactive shells. It does not enter the devbox shell. Repeat it in every new terminal (see the shortcut below).
+    This activates `.venv`, sets `AIIDA_PATH` to the `aiida/` folder, and enables `verdi` tab completion in interactive bash and zsh shells (in zsh, once `compinit` is loaded). It does not enter the devbox shell. Repeat it in every new terminal (see the shortcut below).
 
 5. **Create a profile** (only once).
 
@@ -53,6 +53,17 @@ Run these from the root of the repository, in your normal shell.
     ```
 
     All entries except the daemon should be green. Start the daemon with `verdi daemon start`.
+
+6. **Register your computers and codes** (optional, and repeatable).
+
+    Edit your copy of the templates in `work/aiida_configurations/` (it is not in git), then:
+
+    ```bash
+    python scripts/setup_aiida_resources.py            # list the computers
+    python scripts/setup_aiida_resources.py corvina    # register one computer and its codes
+    ```
+
+    What to change in each file is explained in [Computers and codes](how-to/computers-and-codes.md).
 
 ## Shortcut
 

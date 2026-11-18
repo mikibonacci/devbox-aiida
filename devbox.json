@@ -23,7 +23,7 @@
         ". $PWD/scripts/install_requirements.sh"
       ],
       "create-aiida-profile": [
-        "devbox services start 2>/dev/null || true",
+        "devbox services up -b 2>/dev/null || true",
         "verdi presto --use-postgres",
         "echo 'If running `verdi profile list` does not show any profile, run: `verdi presto --use-postgres`.'"
       ],

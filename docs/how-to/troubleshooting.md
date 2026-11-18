@@ -53,6 +53,14 @@ verdi daemon logshow
 
 Completion is enabled by the init hook in interactive shells and needs bash 4.4 or newer. macOS ships bash 3.2: install a recent bash (for example with Homebrew) and use it as your shell. Do not use `devbox shell` to work around it: it is the shell replacement that this setup avoids.
 
+In **zsh** the hook sets `AIIDA_PATH` and activates `.venv` from any folder, and enables `verdi` completion once zsh's completion system is loaded. If completion does not work in zsh, make sure that your `~/.zshrc` loads the completion system (most setups already do), with:
+
+```bash
+autoload -Uz compinit && compinit
+```
+
+Without it, the hook skips the completion step silently.
+
 ## After moving or renaming the folder
 
 Two things contain absolute paths and must be fixed:

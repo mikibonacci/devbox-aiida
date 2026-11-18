@@ -17,6 +17,17 @@ verdi status
 
 Stop with `verdi daemon stop` and `devbox services stop`.
 
+## Computers and codes
+
+`aiida_configurations/` holds **templates**. The first time you run a `devbox` command (or source the init hook), a copy is created in `work/aiida_configurations/`, which git ignores. Edit that copy to describe your own machines and executables, then register it:
+
+```shell
+python scripts/setup_aiida_resources.py            # list the computers of your copy
+python scripts/setup_aiida_resources.py corvina    # register corvina and its codes
+```
+
+What to change in each file is explained in the [documentation](docs/how-to/computers-and-codes.md).
+
 ## Shortcut
 
 Add this to your `~/.bashrc` (or `~/.zshrc`) to jump to the folder and load the environment with one word:

@@ -13,6 +13,9 @@ PostgreSQL and RabbitMQ are declared by devbox and supervised by [process-compos
 | `devbox services restart` | Restart all services (or the one you name) |
 | `devbox services stop` | Stop all services |
 
+!!! note "`up -b` when the services already run"
+    `devbox services up -b` stops with `Error: exit status 1` if the services are already running. This is harmless: check with `devbox services ls`. (`devbox services start` starts the services in the same way and only reports "already running" in that case. The init-hook banner, `devbox run create-aiida-profile` and this documentation all use `up -b`; the profile script ignores the error.)
+
 Three processes run: `postgresql`, `rabbitmq` and `rabbitmq-logs`. The last one only follows the RabbitMQ log file; it may restart a few times while RabbitMQ boots, until the log file exists. This is harmless.
 
 !!! tip
@@ -58,7 +61,7 @@ devbox run -- rabbitmqctl list_queues
 ```
 
 !!! warning "Do not upgrade RabbitMQ blindly"
-    Starting from RabbitMQ 3.8.15 the broker enforces an acknowledgement timeout on consumers (30 minutes by default), which long AiiDA processes can hit. The pinned 3.8.9 predates it. If you change the version, set `consumer_timeout` in `rabbitmq.conf` as described in the AiiDA documentation.
+    RabbitMQ enforces an acknowledgement timeout on consumers (30 minutes by default), which long AiiDA processes can hit. The AiiDA documentation states that, from RabbitMQ 3.8.15, AiiDA is not compatible with the default configuration, and asks you to set `consumer_timeout` (in milliseconds) in the RabbitMQ configuration file to a value longer than your longest calculation or workflow; its example is `consumer_timeout = 36000000000` (10,000 hours). See the [RabbitMQ incompatibility section](https://aiida.readthedocs.io/projects/aiida-core/en/stable/installation/troubleshooting.html) of the AiiDA troubleshooting page. The pinned 3.8.9 is older than 3.8.15; if you change the version, set `consumer_timeout` in `devbox.d/jetify-com.devbox-plugins.rabbitmq/conf.d/rabbitmq.conf`.
 
 ## Logs
 
@@ -82,6 +85,8 @@ or permanently with an `env` section in `devbox.json`:
   "PGPORT": "5433"
 }
 ```
+
+The `--env` override works when you run the command from your shell. It was **not** applied when `devbox services` was called from inside a `devbox run` script (such as `create-aiida-profile`): use the `env` section of `devbox.json` for a permanent change.
 
 !!! warning
     `verdi presto` looks for the default ports `5432` and `5672`. If you change them, create the profile by hand with `verdi profile setup core.psql_dos`.
