@@ -47,14 +47,18 @@ WORK_DIR = ROOT / "work" / "aiida_configurations"
 # ---------------------------------------------------------------------------
 
 def run(cmd: list[str], check: bool = True, quiet: bool = False) -> subprocess.CompletedProcess:
-    """Run a shell command, printing it first. With quiet, its output is not printed."""
-    print(f"  $ {' '.join(cmd)}")
-    result = subprocess.run(cmd, capture_output=True, text=True)
-    if not quiet:
-        if result.stdout.strip():
-            print(result.stdout.strip())
-        if result.stderr.strip():
-            print(result.stderr.strip(), file=sys.stderr)
+    """Run a shell command, printing it first.
+
+    With quiet, the output is captured (returned in result.stdout/stderr, not printed): use it
+    for queries whose output is parsed. Otherwise the command inherits the terminal, so its
+    output is shown live and it can prompt you for missing inputs (verdi asks interactively).
+    """
+    print(f"  $ {' '.join(cmd)}", flush=True)
+    if quiet:
+        result = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    else:
+        sys.stdout.flush()
+        result = subprocess.run(cmd)
     if check and result.returncode != 0:
         sys.exit(f"Command failed (exit {result.returncode})")
     return result
