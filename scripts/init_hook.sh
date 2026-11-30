@@ -33,6 +33,16 @@ fi
 
 source "$VENV_DIR/bin/activate" && echo "Virtual environment activated: $VENV_DIR"
 
+# Make this virtual environment default AIIDA_PATH to the aiida/ folder of the repository,
+# whoever starts its Python: notebook kernels started by VS Code do not inherit the AIIDA_PATH
+# of a terminal. An AIIDA_PATH exported by you still wins (setdefault). Created once.
+_aiida_devbox_site="$("$VENV_DIR/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])' 2>/dev/null)"
+if [ -n "$_aiida_devbox_site" ] && [ -d "$_aiida_devbox_site" ] && [ ! -f "$_aiida_devbox_site/aiida_devbox_path.pth" ]; then
+    echo 'import os, sys; os.environ.setdefault("AIIDA_PATH", os.path.join(os.path.dirname(sys.prefix), "aiida"))' > "$_aiida_devbox_site/aiida_devbox_path.pth" \
+        && echo "Created $_aiida_devbox_site/aiida_devbox_path.pth: this virtual environment now defaults AIIDA_PATH to the aiida/ folder of the repository."
+fi
+unset _aiida_devbox_site
+
 # setting verdi completion for bash or zsh, and AiiDA path (only in interactive shells)
 if [[ $- == *i* ]]; then
     if [ -n "${ZSH_VERSION:-}" ]; then

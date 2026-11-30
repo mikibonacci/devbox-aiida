@@ -1,0 +1,9 @@
+append_text: ''
+computer: localhost
+default_calc_job_plugin: quantumespresso.pw
+description: ''
+filepath_executable: /Users/mbonacci/Codes/q-e/build/bin/pw.x
+label: pw
+prepend_text: ''
+use_double_quotes: false
+with_mpi: null

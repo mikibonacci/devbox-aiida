@@ -26,7 +26,7 @@
 
 | Script | Run with | Purpose |
 | --- | --- | --- |
-| `scripts/init_hook.sh` | `source` | Create and activate `.venv`, copy the templates to `work/aiida_configurations/` once, initialise the PostgreSQL data directory if needed, set `AIIDA_PATH`, enable `verdi` completion. Also run by devbox before every command |
+| `scripts/init_hook.sh` | `source` | Create and activate `.venv`, create `aiida_devbox_path.pth` in it (default `AIIDA_PATH` for notebook kernels), copy the templates to `work/aiida_configurations/` once, initialise the PostgreSQL data directory if needed, set `AIIDA_PATH`, enable `verdi` completion. Also run by devbox before every command |
 | `scripts/install_requirements.sh` | via `devbox run install-requirements` | Install `requirements.txt` |
 | `scripts/setup_aiida_resources.py` | `python` | Without argument: list the computers in `work/aiida_configurations/`. With a name (`corvina`): register that computer and its codes from `work/aiida_configurations/<name>`. With a path (contains `/`): use that folder. `--computer-only`, `--codes-only`. See [Computers and codes](../how-to/computers-and-codes.md) |
 

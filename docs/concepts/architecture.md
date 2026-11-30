@@ -18,9 +18,10 @@ AiiDA and the services only talk through the network: AiiDA connects to `localho
 2. copies the templates in `aiida_configurations/` to `work/aiida_configurations/`, only if that folder does not exist (your edits are never overwritten);
 3. initialises the PostgreSQL data directory if it does not exist (only inside devbox, where `initdb` is available);
 4. activates `.venv`;
-5. enables `verdi` tab completion (interactive bash or zsh shells only);
-6. exports `AIIDA_PATH=<repository>/aiida`;
-7. prints a short banner with the available commands.
+5. creates `aiida_devbox_path.pth` in the `site-packages` of `.venv` if it is missing, so that this virtual environment defaults `AIIDA_PATH` to `<repository>/aiida` for any process that runs its Python, such as a notebook kernel started by VS Code (an exported `AIIDA_PATH` still wins; see [Jupyter](../how-to/jupyter.md#how-the-notebook-finds-the-profile));
+6. enables `verdi` tab completion (interactive bash or zsh shells only);
+7. exports `AIIDA_PATH=<repository>/aiida` in the shell;
+8. prints a short banner with the available commands.
 
 Because it is a devbox `init_hook`, devbox runs it before every `devbox` command, which is why the banner also appears with `devbox services ls` or `devbox run ...`. That is also what lets the `devbox run` scripts find `verdi`.
 

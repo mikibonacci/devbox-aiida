@@ -1,0 +1,9 @@
+append_text: ''
+computer: localhost
+default_calc_job_plugin: pythonjob.pythonjob
+description: Python 3.12 of the devbox_aiida .venv, for aiida-pythonjob
+filepath_executable: /Users/mbonacci/Documents/codes/AiiDA/devbox_aiida/.venv/bin/python
+label: python-3.12-devbox
+prepend_text: 'source /Users/mbonacci/Documents/codes/AiiDA/devbox_aiida/.venv/bin/activate'
+use_double_quotes: false
+with_mpi: false

@@ -61,6 +61,21 @@ autoload -Uz compinit && compinit
 
 Without it, the hook skips the completion step silently.
 
+## A notebook says `no default profile defined` or cannot find the profile
+
+The error looks like this, with an empty list of profiles:
+
+```text
+ProfileConfigurationError: no default profile defined: None
+{'CONFIG_VERSION': {...}, 'profiles': {}}
+```
+
+The kernel has no `AIIDA_PATH`, so AiiDA used `~/.aiida`, which has no profile. Check what the kernel sees with `import os; print(os.environ.get("AIIDA_PATH"))`. It should be the `aiida/` folder of the repository, set by `aiida_devbox_path.pth` in `.venv` (see [Jupyter](jupyter.md#how-the-notebook-finds-the-profile)). If it is empty:
+
+1. check that the kernel is the Python of `.venv` (`import sys; print(sys.prefix)`);
+2. check that the file exists: `ls .venv/lib/python3.*/site-packages/aiida_devbox_path.pth`. If not (for example after you rebuilt `.venv`), run any `devbox` command or `source scripts/init_hook.sh` once;
+3. restart the kernel.
+
 ## After moving or renaming the folder
 
 Two things contain absolute paths and must be fixed:

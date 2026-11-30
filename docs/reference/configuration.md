@@ -32,8 +32,10 @@ Set by `scripts/init_hook.sh` (also in your shell when you source it):
 | Variable | Value |
 | --- | --- |
 | `VENV_DIR` | `<repository>/.venv` |
-| `AIIDA_PATH` | `<repository>/aiida` |
+| `AIIDA_PATH` | `<repository>/aiida` (exported in your shell; also the default of the `.venv` Python, see below) |
 | `VIRTUAL_ENV`, `PATH` | set by `.venv/bin/activate` |
+
+`.venv/lib/python3.12/site-packages/aiida_devbox_path.pth` (created by the hook, not versioned) makes the Python of `.venv` default `AIIDA_PATH` to `<repository>/aiida`, through `os.environ.setdefault`: an `AIIDA_PATH` you export wins. This is what lets notebook kernels find the profile whatever started them (see [Jupyter](../how-to/jupyter.md#how-the-notebook-finds-the-profile)).
 
 ## Ports
 

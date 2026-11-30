@@ -45,3 +45,4 @@ source scripts/init_hook.sh
 pip install -r requirements-docs.txt
 mkdocs serve
 ```
+# ESP32-GUI /Users/mbonacci/Documents/codes/AiiDA/devbox_aiida/aiida

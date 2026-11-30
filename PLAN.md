@@ -4,9 +4,9 @@ Status: **everything agreed so far is implemented and tested; nothing is pending
 
 ## Yours (I cannot do these)
 
-- **Services are not running.** Nothing listened on ports 5432 and 5672 when I last checked, and the machine had been up 8 days: they most likely stopped at a reboot. Start them with `devbox services up -b`.
-- **First devbox command after the `devbox.json` edit.** The only change is one script line (`create-aiida-profile` now runs `devbox services up -b 2>/dev/null || true`, as you asked). No package changed, but devbox re-reads the configuration on the next command, which can take some seconds.
-- **Delete the leftover test folder** `/Users/mbonacci/Documents/codes/AiiDA/zz_cr` (a throwaway devbox copy; nothing uses it). My cleanup was blocked by a safety check because it was the session's working directory, so I left it: `rm -rf ~/Documents/codes/AiiDA/zz_cr`.
+- **Restart the kernel of any notebook that was open** before `aiida_devbox_path.pth` was created in `.venv`: Python reads it only at startup. After that, `structure.ipynb` finds the profile without changes (tested with a minimal notebook: a kernel started with `AIIDA_PATH` unset loaded `presto-1`).
+- **Decide about the stray last line of `README.md`.** Your shell's history expansion (`!echo ...`) appended `# ESP32-GUI /Users/.../aiida` after the closing code fence. I have not touched it.
+- **Delete the leftover test folder** `/Users/mbonacci/Documents/codes/AiiDA/zz_cr` (a throwaway devbox copy; nothing uses it). My cleanup was blocked by a safety check because it was the session's working directory: `rm -rf ~/Documents/codes/AiiDA/zz_cr`.
 - **Commit** the changes: the docs, the workflow edit for `develop`, the init hook, the registration script, the README and `devbox.json`.
 - **Create the `develop` branch** (only `main` exists on GitHub).
 - **Repository settings:** Pages → Source: GitHub Actions; Environments → github-pages → Deployment branches: allow `develop`.
@@ -15,6 +15,7 @@ Status: **everything agreed so far is implemented and tested; nothing is pending
 ## Known limits (documented, not planned)
 
 - The GitHub Pages deployment itself has not been tested.
-- The registration script was tested against a real AiiDA with local and ssh-transport computers, but it never opened an ssh connection to a remote machine (`verdi computer test` on a remote host is yours to run).
-- The `~/.ssh/config` check is deliberately simple: it does not follow `Include` files (the warning says so when there is an `Include` line), and a catch-all `Host *` does not count as an entry.
+- The registration script never opened an ssh connection to a remote machine (`verdi computer test` on a remote host is yours to run).
+- The `~/.ssh/config` check does not follow `Include` files, and a catch-all `Host *` does not count as an entry.
 - Inside a `devbox run` script, the `devbox services up -b --env ...` override is not applied; use the `env` section of `devbox.json` for permanent port changes.
+- `aiida_devbox_path.pth` makes the `.venv` Python default to this repository's profile. Anyone who wants that venv to use `~/.aiida` must export `AIIDA_PATH` explicitly.
