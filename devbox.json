@@ -20,7 +20,7 @@
         "echo \"Error: no test specified\" && exit 1"
       ],
       "install-requirements": [
-        ". $PWD/scripts/install_requirements.sh"
+        ". \"$PWD/scripts/install_requirements.sh\""
       ],
       "create-aiida-profile": [
         "devbox services up -b 2>/dev/null || true",

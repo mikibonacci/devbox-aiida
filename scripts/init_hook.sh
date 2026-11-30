@@ -1,8 +1,28 @@
 #!/usr/bin/env bash
 
-# Repository root, computed from the location of this file: sourcing the hook from any
-# folder is harmless (BASH_SOURCE in bash, $0 of a sourced file in zsh).
-_aiida_devbox_root="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
+# This file is sourced by devbox with POSIX sh (dash on Debian/Ubuntu) and by users from
+# bash/zsh: keep it POSIX-compatible (no ${BASH_SOURCE[0]}, [[ ]] or `source`).
+#
+# Repository root. Inside devbox, DEVBOX_PROJECT_ROOT is set. Otherwise it is computed from the
+# location of this file: sourcing the hook from any folder is harmless
+# (${BASH_SOURCE} is element 0 in bash; $0 of a sourced file in zsh).
+if [ -n "${DEVBOX_PROJECT_ROOT:-}" ]; then
+    _aiida_devbox_root="$DEVBOX_PROJECT_ROOT"
+else
+    _aiida_devbox_src="${BASH_SOURCE:-$0}"
+    _aiida_devbox_root="$(cd "$(dirname "$_aiida_devbox_src")/.." 2>/dev/null && pwd)"
+    unset _aiida_devbox_src
+fi
+if [ ! -f "$_aiida_devbox_root/scripts/init_hook.sh" ]; then
+    # last resort: devbox runs scripts from the project root
+    if [ -f "$PWD/scripts/init_hook.sh" ]; then
+        _aiida_devbox_root="$PWD"
+    else
+        echo "Error: cannot locate the devbox_aiida repository root (got '$_aiida_devbox_root')." >&2
+        unset _aiida_devbox_root
+        return 1 2>/dev/null || exit 1
+    fi
+fi
 
 export VENV_DIR="$_aiida_devbox_root/.venv"
 
@@ -31,7 +51,7 @@ if command -v initdb >/dev/null 2>&1 && [ -n "${PGDATA:-}" ] && [ ! -s "$PGDATA/
     echo 'Initialising the PostgreSQL data directory...' && initdb >/dev/null
 fi
 
-source "$VENV_DIR/bin/activate" && echo "Virtual environment activated: $VENV_DIR"
+. "$VENV_DIR/bin/activate" && echo "Virtual environment activated: $VENV_DIR"
 
 # Make this virtual environment default AIIDA_PATH to the aiida/ folder of the repository,
 # whoever starts its Python: notebook kernels started by VS Code do not inherit the AIIDA_PATH
@@ -44,16 +64,18 @@ fi
 unset _aiida_devbox_site
 
 # setting verdi completion for bash or zsh, and AiiDA path (only in interactive shells)
-if [[ $- == *i* ]]; then
+case $- in
+*i*)
     if [ -n "${ZSH_VERSION:-}" ]; then
         # zsh: needs the completion system (compinit), which most zsh setups already load
         if whence compdef >/dev/null 2>&1; then
             eval "$(_VERDI_COMPLETE=zsh_source verdi)"
         fi
-    else
+    elif [ -n "${BASH_VERSION:-}" ]; then
         eval "$(_VERDI_COMPLETE=bash_source verdi | sed 's/ -o nosort//')"
     fi
-fi
+    ;;
+esac
 export AIIDA_PATH="$_aiida_devbox_root/aiida"
 
 echo "Your AiiDA configuration directory is here: $AIIDA_PATH"
